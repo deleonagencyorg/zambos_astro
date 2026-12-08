@@ -69,7 +69,7 @@ const nl = newsletter[currentLang || 'es'] || newsletter.en || newsletter.es;
       <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.4) 40%, rgba(0,0,0,0.05) 100%);"></div>
 
       <!-- Content overlay -->
-      <div class="absolute bottom-0 left-0 right-0 px-6 md:px-10 pb-8 pt-16">
+      <div class="absolute bottom-0 left-0 right-0 px-6 md:px-10 pb-4 md:pb-8 pt-16">
         <p class="text-white text-xs md:text-sm font-semibold uppercase tracking-widest mb-2 opacity-80">
           {latestPost?.category || ''}
         </p>
@@ -77,7 +77,7 @@ const nl = newsletter[currentLang || 'es'] || newsletter.en || newsletter.es;
           {latestTitle}
         </h2>
         {latestExcerpt && (
-          <p class="text-white text-sm md:text-base mb-5 max-w-2xl opacity-90 line-clamp-2" style="text-shadow: 0 1px 4px rgba(0,0,0,0.5);">
+          <p class="invisible md:visible text-white text-sm md:text-base mb-5 max-w-2xl opacity-90 line-clamp-2" style="text-shadow: 0 1px 4px rgba(0,0,0,0.5);">
             {latestExcerpt}
           </p>
         )}
