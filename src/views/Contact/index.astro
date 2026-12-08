@@ -31,6 +31,8 @@ const locale = currentLang || getLocale();
 
 // Get contact data from locale
 const contact = locale === 'es' ? contactEs : contactEn;
+const mapsApiKey = (import.meta.env.PUBLIC_MAPS_API_KEY || import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || '').trim();
+const mapsId = (import.meta.env.PUBLIC_MAPS_ID || '').trim();
 
 // Meta information
 const title = contact.title;
@@ -43,22 +45,19 @@ const headerColors = {
 ---
 
 <MainLayout title={title} class="bg-green" description={metaDescription} headerColors={headerColors}>
-  <div class=" w-[100%] mx-auto ">
+  <div class="w-full mx-auto">
     
 
     <!-- Main Contact Section -->
     <div class="flex flex-col justify-center px-4 items-start lg:flex-row gap-12 py-12 bg-[#0DB04A]">
       
       <!-- Left Column - Contact Info -->
-    <div class="w-[100%] lg:w-[50%] pl-8 lg:pl-16 flex flex-col justify-center h-[100%] lg:h-[600px]">
+      <div class="w-full px-0 lg:w-[50%] lg:pl-16 flex flex-col justify-center h-full lg:h-[600px]">
         <h2 class="text-white titles text-2xl md:text-2xl lg:text-5xl">
           {contact.title}
         </h2>
 
         <h1 class="text-white titles">
-          <span class="block md:hidden">
-            {locale === 'es' ? 'CONTACTANOS PARA MAYOR INFORMACIÓN.' : 'CONTACT US FOR MORE INFORMATION.'}
-          </span>
           <span class="hidden md:block">
             {contact.subtitle}
           </span>
@@ -70,13 +69,22 @@ const headerColors = {
       </div>
       
       <!-- Right Column - Contact Form -->
-      <div class="w-[100%] lg:w-[40%]">
+      <div class="w-full lg:w-[40%]">
         <FormContact currentLang={locale} />
       </div>
     </div>
     
     <!-- Offices Section -->
-    <div class="container mx-auto  p-8" data-contact-offices data-contact-locations={JSON.stringify(contact.offices.locations)}>
+    <div
+      class="container mx-auto px-4 py-6 lg:p-8"
+      data-contact-offices
+      data-contact-locations={JSON.stringify(contact.offices.locations)}
+      data-maps-key={mapsApiKey}
+      data-maps-id={mapsId}
+      data-pin-background="#FF0001"
+      data-pin-border="#FFFFFF"
+      data-pin-glyph="#FFFFFF"
+    >
       <h2 class="text-white titles">
         {contact.offices.title}
       </h2>
@@ -85,8 +93,8 @@ const headerColors = {
       <!-- Tabs and Office Info -->
       <div class="flex flex-col mb-4">
         <!-- Office Details -->
-        <div class="order-2 w-[80%] mx-auto">
-          <div id="officeInfo" class="bg-[#0DB04A] rounded-2xl p-8 ">
+        <div class="order-2 w-full mx-auto sm:w-[80%]">
+          <div id="officeInfo" class="bg-[#0DB04A] rounded-2xl p-5 lg:p-8 ">
             <div class="flex flex-col lg:flex-row justify-between items-center">
               <div class="space-y-4">
                 <h3 id="officeName" class="text-white titles">
@@ -94,7 +102,7 @@ const headerColors = {
                 </h3>
                 
                 <div class="flex items-start space-x-3">
-                  <p id="officeAddress" class="text-white leading-relaxed font-semibold text-lg md:text-xl lg:text-2xl">  {`+ ${contact.offices.locations["+504"].address}`}</p>
+                  <p id="officeAddress" class="text-white leading-relaxed font-semibold text-lg md:text-xl lg:text-2xl">  {`${contact.offices.locations["+504"].address}`}</p>
                 </div>
                 
                 <div class="flex items-center space-x-3">
@@ -119,7 +127,7 @@ const headerColors = {
           {Object.entries(contact.offices.locations).map(([countryCode, location]: [string, any], index: number) => (
             <button 
               data-country-code={countryCode}
-              class={`country-tab px-6 md:px-10 py-3 md:py-4 text-white uppercase text-sm md:text-sm font-semibold transition-all duration-300 flex items-center justify-center gap-2.5 min-w-[140px]
+              class={`country-tab w-full sm:w-auto px-6 md:px-10 py-3 md:py-4 text-white uppercase text-sm md:text-sm font-semibold transition-all duration-300 flex items-center justify-center gap-2.5 min-w-0 sm:min-w-[140px]
                 ${index === 0 
                   ? 'h-[54px] bg-[#FF0001] opacity-100 border border-white border-[1px] border-[#FF0001] rounded-full' 
                   : 'h-[54px] bg-[#0DB04A] opacity-75 hover:opacity-100 border-[1px] border-[#FF0001] text-[#FF0001] rounded-full'
@@ -131,28 +139,31 @@ const headerColors = {
         </div>
           
           <!-- Map -->
-          <div class="bg-gradient-to-br  mx-auto bg-white rounded-2xl p-6 shadow-lg mb-4">
-            <div class="w-full  overflow-hidden rounded-xl" style="height: 500px;">
-              <!-- Container for all map iframes -->
-              <div id="maps-container" style="width: 100%; height: 100%;">
-                {Object.entries(contact.offices.locations).map(([countryCode, location]: [string, any], index: number) => (
-                  <div 
-                    data-map-country={countryCode}
-                    style={`width: 100%; height: 100%; ${index === 0 ? 'display: block;' : 'display: none;'}`}
-                  >
-                    <iframe
-                      src={location.mapEmbed}
-                      width="100%"
-                      height="100%"
-                      frameborder="0"
-                      allowfullscreen="allowfullscreen"
-                      aria-hidden="false"
-                      style="width: 100%; height: 100%; border: 0;"
-                      title={`${location.name} Map`}
-                    ></iframe>
-                  </div>
-                ))}
-              </div>
+          <div class="bg-gradient-to-br mx-auto bg-white rounded-2xl p-4 shadow-lg mb-4 lg:p-6">
+            <div class="w-full overflow-hidden rounded-xl" style="height: 500px;">
+              {mapsApiKey ? (
+                <div data-office-map class="h-full w-full" role="region" aria-label="Mapa de oficinas"></div>
+              ) : (
+                <div id="maps-container" style="width: 100%; height: 100%;">
+                  {Object.entries(contact.offices.locations).map(([countryCode, location]: [string, any], index: number) => (
+                    <div 
+                      data-map-country={countryCode}
+                      style={`width: 100%; height: 100%; ${index === 0 ? 'display: block;' : 'display: none;'}`}
+                    >
+                      <iframe
+                        src={location.mapEmbed}
+                        width="100%"
+                        height="100%"
+                        frameborder="0"
+                        allowfullscreen="allowfullscreen"
+                        aria-hidden="false"
+                        style="width: 100%; height: 100%; border: 0;"
+                        title={`${location.name} Map`}
+                      ></iframe>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -187,7 +198,7 @@ const headerColors = {
             if (!office) return;
 
             if (officeName) officeName.textContent = office.name;
-            if (officeAddress) officeAddress.textContent = `+ ${office.address}`;
+            if (officeAddress) officeAddress.textContent = office.address;
 
             if (officePhones) {
               officePhones.innerHTML = '';
@@ -195,11 +206,15 @@ const headerColors = {
                 const phoneContainer = document.createElement('div');
                 const phoneLink = document.createElement('a');
                 phoneLink.href = `tel:${phone}`;
-                phoneLink.textContent = `+${phone}`;
+                phoneLink.textContent = `${phone}`;
                 phoneLink.className = 'text-white hover:text-primary font-medium font-semibold transition-colors';
                 phoneContainer.appendChild(phoneLink);
                 officePhones.appendChild(phoneContainer);
               });
+            }
+
+            if (typeof window.showOfficeOnMap === 'function') {
+              window.showOfficeOnMap(countryCode);
             }
 
             mapContainers.forEach((container) => {
@@ -266,6 +281,17 @@ const headerColors = {
 
         setTimeout(safeInit, 0);
       })();
+    </script>
+    <script>
+      import { mountOfficeMap } from '../../components/contact/officeMap';
+
+      const bootOfficeMap = () => {
+        const root = document.querySelector('[data-contact-offices]');
+        if (root instanceof HTMLElement) mountOfficeMap(root);
+      };
+
+      document.addEventListener('astro:page-load', bootOfficeMap);
+      bootOfficeMap();
     </script>
   </div>
   <section class="w-full">
