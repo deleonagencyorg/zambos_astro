@@ -67,6 +67,16 @@
     "slidermaskmobile": "https://snack.yummiespromociones.com/snacksyummies/bg-front-mobile_1_.webp",
     "slider": [
       {
+        "id": "zambos_sal_marina",
+        "desktop": "https://snack.yummiespromociones.com/SnacksyummiesAssets/zambos-sal-marina-blog3.webp",
+        "mobile": "https://snack.yummiespromociones.com/SnacksyummiesAssets/zambos-sal-marina-baner-mobile2.webp",
+        "alt": "Zambos Sal Marina",
+        "title": "",
+        "type": "image",
+        "description": "",
+        "link": "#"
+      },
+      {
         "id": "franquicias_hero",
         "desktop": "https://snack.yummiespromociones.com/SnacksyummiesAssets/banner_truck.webp",
         "mobile": "https://snack.yummiespromociones.com/SnacksyummiesAssets/banner_truck_mobil_up.webp",
