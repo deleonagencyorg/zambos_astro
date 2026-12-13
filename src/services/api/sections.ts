@@ -7,12 +7,6 @@ interface SectionResponse<T> {
   data: T[];
 }
 
-interface CmsFooterPhone {
-  country: string;
-  flag: string;
-  number: string;
-}
-
 interface CmsHomeVideo {
   id: string;
   title: string;
@@ -27,12 +21,6 @@ interface CmsAboutTimelineItem {
   text: string;
   image?: CmsMultimedia | null;
   mobileImage?: CmsMultimedia | null;
-}
-
-export interface FooterPhoneView {
-  country: string;
-  flag: string;
-  number: string;
 }
 
 export interface HomeVideoView {
@@ -61,14 +49,6 @@ function loadSection<T, R>(endpoint: string, locale: string, map: (item: T) => R
       return cmsFailure(endpoint, error, [] as R[]);
     }
   });
-}
-
-export function getFooterPhones(locale: string = 'es'): Promise<FooterPhoneView[]> {
-  return loadSection<CmsFooterPhone, FooterPhoneView>('v1/footer-phones', locale, (item) => ({
-    country: item.country || '',
-    flag: item.flag || '',
-    number: item.number || '',
-  }));
 }
 
 export function getHomeVideos(locale: string = 'es'): Promise<HomeVideoView[]> {

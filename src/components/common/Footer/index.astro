@@ -1,7 +1,7 @@
 ---
 import { type Locale } from '../../../i18n/i18n';
 import LazyImage from '../LazyImage.astro';
-import { getFooterLinks, getFooterPhones } from '../../../services/api/sections';
+import { getFooterLinks } from '../../../services/api/sections';
 import { getFooterLabels } from '../../../services/api/footer';
 import { getSiteInfo } from '../../../services/api/site';
 import { getSocialMediaLinks, socialUrl } from '../../../services/api/social-media';
@@ -12,9 +12,8 @@ export interface Props {
 
 const { currentLang } = Astro.props;
 
-const [footerMenuItems, phones, site, footer, socialLinks] = await Promise.all([
+const [footerMenuItems, site, footer, socialLinks] = await Promise.all([
   getFooterLinks(currentLang),
-  getFooterPhones(currentLang),
   getSiteInfo(),
   getFooterLabels(currentLang),
   getSocialMediaLinks(currentLang),
@@ -25,6 +24,16 @@ const instagramUrl = socialUrl(socialLinks, 'instagram');
 const facebookUrl = socialUrl(socialLinks, 'facebook');
 const tiktokUrl = socialUrl(socialLinks, 'tiktok');
 const footerContactTitle = footer.contactTitle;
+
+// El CMS eliminó la sección footer-phones; los teléfonos se mantienen aquí.
+const phones = [
+  { flag: '🇬🇹', number: '(+502) 2502-7050' },
+  { flag: '🇩🇴', number: '(+001) 809-2731042' },
+  { flag: '🇸🇻', number: '(+503) 2510-8300' },
+  { flag: '🇳🇮', number: '(+505) 2255-7480' },
+  { flag: '🇨🇷', number: '(+506) 2271-0665' },
+  { flag: '🇭🇳', number: '(+504) 2275-3370' },
+];
 ---
 
 <footer class="bg-greenDark w-full ">
