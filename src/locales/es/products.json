@@ -53,29 +53,7 @@
       "weight": [
         "28g"
       ],
-      "category": "Plátano",
-      "nutrition": {
-        "title": "Información nutricional",
-        "serving": "Tamaño porción: 1oz (28g). Porciones por envase: 1.18",
-        "rows": [
-          { "label": "Grasa poliinsaturada", "value": "0.5g" },
-          { "label": "Grasa monoinsaturada", "value": "3g" },
-          { "label": "Grasa total", "value": "6g" },
-          { "label": "Grasa saturada", "value": "3g (15% VD)" },
-          { "label": "Grasa trans", "value": "0g" },
-          { "label": "Colesterol", "value": "0%" },
-          { "label": "Sodio", "value": "120mg (5% VD)" },
-          { "label": "Carbohidratos totales", "value": "19g (7% VD)" },
-          { "label": "Fibra dietética", "value": "1g" },
-          { "label": "Azúcares", "value": "<1g" },
-          { "label": "Proteína", "value": "<1g" },
-          { "label": "Vitamina D", "value": "0%" },
-          { "label": "Calcio", "value": "0%" },
-          { "label": "Hierro", "value": "0%" },
-          { "label": "Potasio", "value": "4%" }
-        ],
-        "disclaimer": ""
-      }
+      "category": "Plátano"
     },
     {
       "id": "zambos-platano-picositas",
