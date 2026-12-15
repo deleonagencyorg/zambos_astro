@@ -31,6 +31,53 @@
   ],
   "items": [
     {
+      "id": "zambos-sal-marina",
+      "name": "Zambos Sal Marina",
+      "image": "https://snack.yummiespromociones.com/SnacksyummiesAssets/zambos-sal-marina.webp",
+      "background_color": "#64A70B",
+      "header_color": "#FFFFFF",
+      "text_color": "#64A70B",
+      "header_background": "#64A70B",
+      "header_text_color": "#FFFFFF",
+      "color_button": "#64A70B",
+      "description": "Hojuelas crujientes de plátano ligeramente sazonadas con sal marina natural. Sencillas, crujientes y llenas de sabor auténtico.",
+      "available": "https://snack.yummiespromociones.com/taqueritos/banderas.webp",
+      "background_image": "https://snack.yummiespromociones.com/snacksyummies/zambos-grande2.webp",
+      "new": true,
+      "sizes": [
+        {
+          "value": "150",
+          "image": "https://snack.yummiespromociones.com/SnacksyummiesAssets/zambos-sal-marina.webp"
+        }
+      ],
+      "weight": [
+        "28g"
+      ],
+      "category": "Plátano",
+      "nutrition": {
+        "title": "Información nutricional",
+        "serving": "Tamaño porción: 1oz (28g). Porciones por envase: 1.18",
+        "rows": [
+          { "label": "Grasa poliinsaturada", "value": "0.5g" },
+          { "label": "Grasa monoinsaturada", "value": "3g" },
+          { "label": "Grasa total", "value": "6g" },
+          { "label": "Grasa saturada", "value": "3g (15% VD)" },
+          { "label": "Grasa trans", "value": "0g" },
+          { "label": "Colesterol", "value": "0%" },
+          { "label": "Sodio", "value": "120mg (5% VD)" },
+          { "label": "Carbohidratos totales", "value": "19g (7% VD)" },
+          { "label": "Fibra dietética", "value": "1g" },
+          { "label": "Azúcares", "value": "<1g" },
+          { "label": "Proteína", "value": "<1g" },
+          { "label": "Vitamina D", "value": "0%" },
+          { "label": "Calcio", "value": "0%" },
+          { "label": "Hierro", "value": "0%" },
+          { "label": "Potasio", "value": "4%" }
+        ],
+        "disclaimer": ""
+      }
+    },
+    {
       "id": "zambos-platano-picositas",
       "name": "Zambos Plátano Picositas",
       "image": "https://snack.yummiespromociones.com/SnacksyummiesAssets/zambos-picositas-con-chile-limon-y-sal-2.webp",
