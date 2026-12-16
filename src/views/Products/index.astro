@@ -12,8 +12,10 @@ const categoriesRaw = t('categories', { namespace: 'products', locale: currentLa
 const categories: Record<string, string> = categoriesRaw && typeof categoriesRaw === 'object' ? categoriesRaw : {};
 const pageAssets = t('page', { namespace: 'products', locale: currentLang }) || {};
 
-// Ordenar: nuevos primero, luego por categoría, luego por nombre
+// Ordenar: destacados primero, luego nuevos, luego por categoría, luego por nombre
 const sortedProducts = [...(products as any[])].sort((a, b) => {
+  if (a.featured && !b.featured) return -1;
+  if (!a.featured && b.featured) return 1;
   if (a.new && !b.new) return -1;
   if (!a.new && b.new) return 1;
   const catA = String(a.category || '').toLowerCase();

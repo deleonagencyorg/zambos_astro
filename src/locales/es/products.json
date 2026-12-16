@@ -44,6 +44,7 @@
       "available": "https://snack.yummiespromociones.com/taqueritos/banderas.webp",
       "background_image": "https://snack.yummiespromociones.com/snacksyummies/zambos-grande2.webp",
       "new": true,
+      "featured": true,
       "sizes": [
         {
           "value": "150",
@@ -130,7 +131,6 @@
         "100g"
       ],
       "category": "Camote",
-      "new": true,
       "nutrition": {
         "title": "Información nutricional",
         "serving": "Tamaño porción: 1oz (28g). Porciones por envase: 1.18",
@@ -179,7 +179,6 @@
         "130g"
       ],
       "category": "Yuquitas",
-      "new": true,
       "nutrition": {
         "title": "Información nutricional",
         "serving": "Tamaño porción: 1oz (28g). Porciones por envase: 0.43",
