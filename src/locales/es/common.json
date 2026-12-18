@@ -1,8 +1,8 @@
 {
   "meta": {
     "home": {
-      "title": "Zambos - Disfruta tus Zambos en todo momento",
-      "description": "Tus hojuelas de papa frita favoritas llegan con sabores naturalmente auténticos para todos los gustos."
+      "title": "Zambos | Chips de plátano – Disfruta tus Zambos en todo momento",
+      "description": "Zambos: chips de plátano, yuca y camote con sabores como Originales, Picositas, Ceviche y Chicharrón del Rancho. ¡Disfruta tus Zambos!"
     },
     "contact": {
       "title": "Contacto",
@@ -66,6 +66,16 @@
     "slidermask": "https://snack.yummiespromociones.com/snacksyummies/BGHeader_1_.webp",
     "slidermaskmobile": "https://snack.yummiespromociones.com/snacksyummies/bg-front-mobile_1_.webp",
     "slider": [
+      {
+        "id": "zambos_sal_marina",
+        "desktop": "https://snack.yummiespromociones.com/SnacksyummiesAssets/zambos-sal-marina-blog3.webp",
+        "mobile": "https://snack.yummiespromociones.com/SnacksyummiesAssets/zambos-sal-marina-baner-mobile2.webp",
+        "alt": "Zambos Sal Marina",
+        "title": "",
+        "type": "image",
+        "description": "",
+        "link": "#"
+      },
       {
         "id": "franquicias_hero",
         "desktop": "https://snack.yummiespromociones.com/SnacksyummiesAssets/banner_truck.webp",
@@ -156,13 +166,13 @@
     "title": "Conoce Nuestra",
     "subtitle": "Historia",
     "content": [
-      "Las mejores papas en un solo lugar."
+      "Las mejores hojuelas de plátano en un solo lugar."
     ]
   },
   "home": {
     "meta": {
-      "title": " Zambos - Disfruta tus Zambos en todo momento",
-      "description": "Tus hojuelas de papa frita favoritas llegan con sabores naturalmente auténticos para todos los gustos."
+      "title": "Zambos | Chips de plátano – Disfruta tus Zambos en todo momento",
+      "description": "Zambos: chips de plátano, yuca y camote con sabores como Originales, Picositas, Ceviche y Chicharrón del Rancho. ¡Disfruta tus Zambos!"
     },
     "newsletter": {
       "placeholder": "tucorreo@email.com",
@@ -177,32 +187,32 @@
       "instagramPosts": [
         {
           "id": "post1",
-          "postUrl": "https://www.instagram.com/p/DZgMxCLiVrh/?igsh=ODdvcjBhYmxnYXZ2",
-          "embedUrl": "https://www.instagram.com/p/DZgMxCLiVrh/embed",
+          "postUrl": "https://www.instagram.com/p/Dd4WurdCcFD/?igsh=ODdvcjBhYmxnYXZ2",
+          "embedUrl": "https://www.instagram.com/p/Dd4WurdCcFD/embed",
           "imageUrl": "https://snack.yummiespromociones.com/yumminuts/instagram-1.jpg",
           "fallbackImage": "/images/instagram-fallback-1.jpg",
           "alt": "Zambos Instagram Post 1"
         },
         {
           "id": "post2",
-          "postUrl": "https://www.instagram.com/p/DZa92PMiWSm/?igsh=MXRhcWlqY3ZxY2hhaQ==",
-          "embedUrl": "https://www.instagram.com/p/DZa92PMiWSm/embed",
+          "postUrl": "https://www.instagram.com/p/Dd2aqlzD7qm/?igsh=MXRhcWlqY3ZxY2hhaQ==",
+          "embedUrl": "https://www.instagram.com/p/Dd2aqlzD7qm/embed",
           "imageUrl": "https://snack.yummiespromociones.com/yumminuts/instagram-2.jpg",
           "fallbackImage": "/images/instagram-fallback-2.jpg",
           "alt": "Zambos Instagram Post 2"
         },
         {
           "id": "post3",
-          "postUrl": "https://www.instagram.com/p/DZWI13-hN2i/?igsh=MTRhYW1waThwa21ucw==",
-          "embedUrl": "https://www.instagram.com/p/DZWI13-hN2i/embed",
+          "postUrl": "https://www.instagram.com/p/DduGbepgKSh/?igsh=MTRhYW1waThwa21ucw==",
+          "embedUrl": "https://www.instagram.com/p/DduGbepgKSh/embed",
           "imageUrl": "https://snack.yummiespromociones.com/yumminuts/instagram-3.jpg",
           "fallbackImage": "/images/instagram-fallback-3.jpg",
           "alt": "Zambos Instagram Post 3"
         },
         {
           "id": "post4",
-          "postUrl": "https://www.instagram.com/p/DZVY7sJFexJ/?igsh=cDA5eWtqN2pkaHJ4",
-          "embedUrl": "https://www.instagram.com/p/DZVY7sJFexJ/embed",
+          "postUrl": "https://www.instagram.com/p/DdsBH0ZAlyc/?igsh=cDA5eWtqN2pkaHJ4",
+          "embedUrl": "https://www.instagram.com/p/DdsBH0ZAlyc/embed",
           "imageUrl": "https://snack.yummiespromociones.com/yumminuts/instagram-4.jpg",
           "fallbackImage": "/images/instagram-fallback-4.jpg",
           "alt": "Zambos Instagram Post 4"

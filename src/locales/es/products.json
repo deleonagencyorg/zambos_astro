@@ -31,8 +31,34 @@
   ],
   "items": [
     {
+      "id": "zambos-sal-marina",
+      "name": "Zambos Sal Marina",
+      "image": "https://snack.yummiespromociones.com/SnacksyummiesAssets/zambos-sal-marina.webp",
+      "background_color": "#64A70B",
+      "header_color": "#FFFFFF",
+      "text_color": "#64A70B",
+      "header_background": "#64A70B",
+      "header_text_color": "#FFFFFF",
+      "color_button": "#64A70B",
+      "description": "Hojuelas crujientes de plátano ligeramente sazonadas con sal marina natural. Sencillas, crujientes y llenas de sabor auténtico.",
+      "available": "https://snack.yummiespromociones.com/taqueritos/banderas.webp",
+      "background_image": "https://snack.yummiespromociones.com/snacksyummies/zambos-grande2.webp",
+      "new": true,
+      "featured": true,
+      "sizes": [
+        {
+          "value": "150",
+          "image": "https://snack.yummiespromociones.com/SnacksyummiesAssets/zambos-sal-marina.webp"
+        }
+      ],
+      "weight": [
+        "28g"
+      ],
+      "category": "Plátano"
+    },
+    {
       "id": "zambos-platano-picositas",
-      "name": "Zambos plátano picositas",
+      "name": "Zambos Plátano Picositas",
       "image": "https://snack.yummiespromociones.com/SnacksyummiesAssets/zambos-picositas-con-chile-limon-y-sal-2.webp",
       "background_color": "#64A70B",
       "header_color": "#FFFFFF",
@@ -105,7 +131,6 @@
         "100g"
       ],
       "category": "Camote",
-      "new": true,
       "nutrition": {
         "title": "Información nutricional",
         "serving": "Tamaño porción: 1oz (28g). Porciones por envase: 1.18",
@@ -154,7 +179,6 @@
         "130g"
       ],
       "category": "Yuquitas",
-      "new": true,
       "nutrition": {
         "title": "Información nutricional",
         "serving": "Tamaño porción: 1oz (28g). Porciones por envase: 0.43",
@@ -275,7 +299,7 @@
     },
     {
       "id": "zambos-platano-con-chicharron-del-rancho",
-      "name": "Zambos Con Chicharron Del Rancho",
+      "name": "Zambos Plátano con Chicharrón del Rancho",
       "image": "https://snack.yummiespromociones.com/SnacksyummiesAssets/zambos-con-chicharron-del-rancho-2.webp",
       "background_color": "#64A70B",
       "header_color": "#FFFFFF",
