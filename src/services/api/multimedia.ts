@@ -56,3 +56,4 @@ export function cmsMediaSrc(
   if (typeof value === 'string') return value;
   return value.optimizedUrl || value.originalUrl || value.url || value.seoUrl || '';
 }
+

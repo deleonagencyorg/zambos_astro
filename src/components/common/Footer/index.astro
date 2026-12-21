@@ -1,6 +1,7 @@
 ---
 import { type Locale } from '../../../i18n/i18n';
 import LazyImage from '../LazyImage.astro';
+import Flag from './Flag.astro';
 import { getFooterLinks } from '../../../services/api/sections';
 import { getFooterLabels } from '../../../services/api/footer';
 import { getSiteInfo } from '../../../services/api/site';
@@ -27,12 +28,12 @@ const footerContactTitle = footer.contactTitle;
 
 // El CMS eliminó la sección footer-phones; los teléfonos se mantienen aquí.
 const phones = [
-  { flag: '🇬🇹', number: '(+502) 2502-7050' },
-  { flag: '🇩🇴', number: '(+001) 809-2731042' },
-  { flag: '🇸🇻', number: '(+503) 2510-8300' },
-  { flag: '🇳🇮', number: '(+505) 2255-7480' },
-  { flag: '🇨🇷', number: '(+506) 2271-0665' },
-  { flag: '🇭🇳', number: '(+504) 2275-3370' },
+  { code: 'gt', label: 'Guatemala', number: '(+502) 2502-7050' },
+  { code: 'do', label: 'República Dominicana', number: '(+001) 809-2731042' },
+  { code: 'sv', label: 'El Salvador', number: '(+503) 2510-8300' },
+  { code: 'ni', label: 'Nicaragua', number: '(+505) 2255-7480' },
+  { code: 'cr', label: 'Costa Rica', number: '(+506) 2271-0665' },
+  { code: 'hn', label: 'Honduras', number: '(+504) 2275-3370' },
 ];
 ---
 
@@ -94,7 +95,7 @@ const phones = [
         <div class="grid grid-cols-2 md:grid-cols-3 gap-6 md:gap-10 text-white font-sans">
           {phones.map(p => (
             <div class="flex items-center gap-3">
-              <span class="text-xl">{p.flag}</span>
+              <Flag code={p.code} label={p.label} class="w-[1.4rem] h-[0.95rem] shrink-0" />
               <span class="font-semibold text-[18px] md:text-[20px]">{p.number}</span>
             </div>
           ))}

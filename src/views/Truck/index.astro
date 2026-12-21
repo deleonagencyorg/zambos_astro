@@ -374,7 +374,13 @@ const galleryFilters = data.gallery.images.length
           <!-- Columna de formulario -->
           <div class="flex lg:justify-end">
             <div class="w-full lg:w-[90%] xl:w-[80%]">
-              <FormContact currentLang="es" formType="zambostruck" hideContactReason={true} />
+              <FormContact
+                currentLang="es"
+                formType="zambostruck"
+                hideContactReason={true}
+                submitLabel={data.form.submit}
+                dynamicFields={data.form.fields}
+              />
             </div>
           </div>
         </div>

@@ -28,6 +28,11 @@ const handleRequest = defineMiddleware(async ({ request, redirect }, next) => {
     return next();
   }
 
+  // Caso especial para yummiesone: redirigir a home en inglés
+  if (section === 'yummiesone' && lang === 'us') {
+    return redirect('/us/');
+  }
+
   // Verificar si la ruta existe en la configuración
   const routeExists = findRouteBySlug(lang, section);
   
