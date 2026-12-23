@@ -122,7 +122,7 @@ for (let i = 0; i < recipeItems.length; i += 1) {
                     id={recipe.id}
                     slug={(recipe as any).slug || recipe.id}
                     description={(recipe as any).description}
-                    category={(recipe as any).category || 'breakfast'}
+                    category={getCategoryKey(recipe).toUpperCase()}
                     isNew={(recipe as any).new === true}
                     video={(recipe as any).video || ''}
                   />

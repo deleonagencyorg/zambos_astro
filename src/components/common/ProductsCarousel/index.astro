@@ -20,6 +20,7 @@ export interface Props {
   title?: string;
   titleColor?: string;
   showArrows?: boolean;
+  lang?: string;
 }
 
 const {
@@ -30,10 +31,11 @@ const {
   loop = true,
   title = 'NUESTROS PRODUCTOS',
   titleColor = '#FFFFFF',
-  showArrows = false
+  showArrows = false,
+  lang: propLang
 } = Astro.props;
 
-const currentLang = Astro.url.pathname.split('/')[1] === 'es' ? 'es' : 'us';
+const currentLang = propLang || (Astro.url.pathname.split('/')[1] === 'es' ? 'es' : 'us');
 
 // Textos según idioma
 const texts = {
