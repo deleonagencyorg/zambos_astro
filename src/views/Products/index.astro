@@ -12,21 +12,32 @@ import { getSiteTextMap } from "../../services/api/site-texts";
 const currentLang = getLocale();
 const products = await getAllProducts(currentLang);
 const [productCategories, siteTexts] = await Promise.all([getProductCategories(currentLang), getSiteTextMap(currentLang)]);
-const categories: Record<string, string> = Object.fromEntries(productCategories.map((category) => [category.key, category.label]));
+const normalizeCategory = (val: unknown): string =>
+  String(val || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
+
+const categories: Record<string, string> = Object.fromEntries(
+  productCategories.map((category) => [normalizeCategory(category.key), category.label])
+);
 const pageAssets = { view_details: siteTexts['products.page.view_details'] || '' };
 
 // Ordenar: nuevos primero, luego por categoría, luego por nombre
 const sortedProducts = [...(products as any[])].sort((a, b) => {
   if (a.new && !b.new) return -1;
   if (!a.new && b.new) return 1;
-  const catA = String(a.category || '').toLowerCase();
-  const catB = String(b.category || '').toLowerCase();
+  const catA = normalizeCategory(a.category);
+  const catB = normalizeCategory(b.category);
   if (catA !== catB) return catA.localeCompare(catB);
   return String(a.name || a.title || '').toLowerCase().localeCompare(String(b.name || b.title || '').toLowerCase());
 });
 
-// Obtener categorías únicas de los productos desde los items
-const uniqueCategories = Array.from(new Set((products as any[]).map((p) => p.category as string))).filter(Boolean);
+// Obtener categorías únicas normalizadas (evita duplicados como 'Platano' vs 'Plátano')
+const uniqueCategories = Array.from(
+  new Set((products as any[]).map((p) => normalizeCategory(p.category)))
+).filter(Boolean);
 ---
 
 <div class="products-page min-h-screen bg-[#00A650] relative overflow-hidden">
@@ -81,13 +92,13 @@ const uniqueCategories = Array.from(new Set((products as any[]).map((p) => p.cat
           {sortedProducts.map((product: any) => (
             <div 
               class="product-card bg-[#FFF176] rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 relative flex flex-col" 
-              data-category={product.category} 
+              data-category={normalizeCategory(product.category)} 
               transition:animate="fade"
             >
             <!-- Badge de categoría -->
             <div class="absolute top-1.5 right-1.5 sm:top-2 sm:right-2 md:top-4 md:right-4 z-10">
               <span class="bg-[#E31E24] text-white text-[9px] sm:text-[11px] md:text-xs px-1.5 sm:px-2 md:px-4 py-0.5 sm:py-1 md:py-1.5 rounded-md font-bold uppercase tracking-wide">
-                {categories[product.category] || product.category}
+                {categories[normalizeCategory(product.category)] || product.category}
               </span>
             </div>
 

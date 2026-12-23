@@ -143,7 +143,7 @@ const slides = getPageBanners(homePage).map((banner) => ({
       slides={slides}
       height="650px"
       mobileHeight="300px"
-      showOverlay={true}
+      showOverlay={false}
     />
   </div>
 
@@ -201,12 +201,14 @@ const slides = getPageBanners(homePage).map((banner) => ({
     </section>
   )}
 
-  <!-- Sección instagram — solo para Honduras -->
-  <section
-    id="instagram"
-    class=" bg-green w-full py-12"
-    transition:animate="slide"
-  >
+  <!-- Sección recetas antes que los reels en mobile -->
+  <div class="w-full flex flex-col">
+    <!-- Sección instagram — solo para Honduras -->
+    <section
+      id="instagram"
+      class="bg-green w-full py-12 order-2 md:order-1"
+      transition:animate="slide"
+    >
     <div class="container mx-auto px-4">
       <div class="max-w-6xl mx-auto text-center flex flex-col items-center">
         <h2 class="titles text-white mb-8">
