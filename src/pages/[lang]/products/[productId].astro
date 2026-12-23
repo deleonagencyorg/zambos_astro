@@ -7,6 +7,7 @@ import MainLayoutUS from "../../../layouts/MainLayoutUS.astro";
 import ProductDetail from "../../../views/Products/Detail/index.astro";
 import ProductDetailUS from "../../../views-us/Products/Detail/index.astro";
 import { getAllProducts } from "../../../services/api/products";
+import { productJsonLd, productMetaDescription, productPageTitle } from "../../../lib/productSeo";
 
 export async function getStaticPaths() {
   const locale = "us";
@@ -39,6 +40,9 @@ const headerColors = {
 };
 ---
 
-<Layout title={product?.name || "Zambos"} headerColors={headerColors} preloadImages={isUS ? ["https://snack.yummiespromociones.com/SnacksyummiesAssets/bgproductdetailus.webp"] : []}>
+<Layout title={productPageTitle(product?.name || "Zambos")} description={product ? productMetaDescription(product, "us") : ""} headerColors={headerColors} preloadImages={isUS ? ["https://snack.yummiespromociones.com/SnacksyummiesAssets/bgproductdetailus.webp"] : []}>
+  {product && (
+    <script slot="head" type="application/ld+json" set:html={JSON.stringify(productJsonLd(product, `/us/products/${product.slug || product.id}/`))} />
+  )}
   <Detail currentLang={currentLang} productId={productId} />
 </Layout>

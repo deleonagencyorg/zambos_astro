@@ -1,5 +1,7 @@
 ---
 import GoogleTagManager from '../components/common/GoogleTagManager.astro';
+import UsSuggestionBanner from '../components/common/UsSuggestionBanner.astro';
+import SEOHead from '../components/SEOHead.astro';
 import Favicon from '../components/Favicon.astro';
 // import GoogleTagManager from './i18n/GoogleTagManager.astro';
 // import GoogleTagManagerNoScript from './i18n/GoogleTagManagerNoScript.astro';
@@ -9,7 +11,7 @@ import Footer from '../components/common/Footer/index.astro';
 import MobileMenu from '../components/common/MobileMenu/index.astro';
 import I18nProvider from '../components/i18n/I18nProvider.astro';
 import YouTubeVideoModal from '../components/common/YouTubeVideoModal.astro';
-import { routesConfig } from '../config/routes';
+import { getAlternatePath, formatDocumentTitle } from '../lib/seoAlternates';
 import { getHeaderColors } from '../config/headerColors';
 import { ViewTransitions } from 'astro:transitions';
 import "../styles/global.css";
@@ -37,24 +39,10 @@ const currentLang = validLocales.includes(langFromUrl) ? langFromUrl : 'es'; // 
 const htmlLang = currentLang === 'us' ? 'en' : 'es';
 
 const { pathname } = Astro.url;
-const BASE_URL = 'https://zambos.com';
-const canonicalUrl = `${BASE_URL}${pathname}`;
 
-// Compute hreflang alternate paths using routesConfig slug mapping
-function getAlternatePath(toLang: string): string {
-  const segs = pathname.split('/').filter(Boolean);
-  const slug = segs[1] || '';
-  if (!slug) return `/${toLang}`;
-  const route = routesConfig.find((r) => r.slugs[currentLang] === slug);
-  if (route?.slugs[toLang]) {
-    const rest = segs.slice(2).join('/');
-    return rest ? `/${toLang}/${route.slugs[toLang]}/${rest}` : `/${toLang}/${route.slugs[toLang]}`;
-  }
-  return `/${toLang}/${slug}`;
-}
-
-const esPath = currentLang === 'es' ? pathname : getAlternatePath('es');
-const enPath = currentLang === 'us' ? pathname : getAlternatePath('us');
+const esPath = currentLang === 'es' ? pathname : await getAlternatePath(pathname, currentLang as 'es' | 'us', 'es');
+const enPath = currentLang === 'us' ? pathname : await getAlternatePath(pathname, currentLang as 'es' | 'us', 'us');
+const documentTitle = formatDocumentTitle(title);
 
 // Obtener configuración de colores basada en la ruta actual
 const headerColorConfig = getHeaderColors(pathname);
@@ -77,19 +65,21 @@ if (headerColors) {
     <GoogleTagManager />
     <Favicon />
     
-    {title && <title>Zambos - {title}</title>}
-    {description && <meta name="description" content={description} />}
+    <SEOHead
+      title={documentTitle}
+      description={description}
+      alternates={[
+        ...(esPath ? [{ lang: 'es', path: esPath }] : []),
+        ...(enPath ? [{ lang: 'en-US', path: enPath }] : []),
+      ]}
+    />
     <ViewTransitions />
-    <!-- Canonical & hreflang for SERPs -->
-    <link rel="canonical" href={canonicalUrl} />
-    <link rel="alternate" hreflang="es" href={`${BASE_URL}${esPath}`} />
-    <link rel="alternate" hreflang="en" href={`${BASE_URL}${enPath}`} />
-    <link rel="alternate" hreflang="x-default" href={`${BASE_URL}/es`} />
     <slot name="head" />
     {/* <GoogleTagManager /> */}
   </head>
   <body class={`font-sans min-h-screen flex flex-col ${className || ''}`}>
-    {/* <GoogleTagManagerNoScript /> */}
+    <GoogleTagManager noscript />
+    <UsSuggestionBanner />
     <I18nProvider>
       <slot name="header">
         <Header currentLang={currentLang} headerColors={headerColors} />

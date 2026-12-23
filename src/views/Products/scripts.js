@@ -1,5 +1,13 @@
 const PRODUCTS_STATE_KEY = 'products:list:state';
 
+function normalizeCategory(val) {
+  return String(val || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
+}
+
 function readStateFromUrl() {
   const params = new URLSearchParams(window.location.search);
   const cat = params.get('cat') || undefined;
@@ -156,7 +164,12 @@ function initProductsPage() {
 
   const urlState = readStateFromUrl();
   const sessionState = readStateFromSession();
-  const initialCategory = urlState.cat || sessionState.cat || 'all';
+  const rawInitialCategory = urlState.cat || sessionState.cat || 'all';
+  const normalizedInitialCategory = normalizeCategory(rawInitialCategory) || 'all';
+  const validCategories = new Set(
+    Array.from(filterButtons).map((btn) => btn.getAttribute('data-category') || 'all')
+  );
+  const initialCategory = validCategories.has(normalizedInitialCategory) ? normalizedInitialCategory : 'all';
   const initialCount = urlState.count || sessionState.count || getInitialCount();
 
   currentCategory = initialCategory;

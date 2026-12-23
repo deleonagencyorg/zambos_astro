@@ -5,6 +5,7 @@ import { setLocale, type Locale } from "../../../i18n/i18n";
 import MainLayout from "../../../layouts/MainLayout.astro";
 import ProductDetail from "../../../views/Products/Detail/index.astro";
 import { getAllProducts } from "../../../services/api/products";
+import { productJsonLd, productMetaDescription, productPageTitle } from "../../../lib/productSeo";
 
 export async function getStaticPaths() {
   const locale = "es";
@@ -38,6 +39,9 @@ const headerColors = {
 };
 ---
 
-<MainLayout title={product?.name || "Zambos"} headerColors={headerColors}>
+<MainLayout title={productPageTitle(product?.name || "Zambos")} description={product ? productMetaDescription(product, "es") : ""} headerColors={headerColors}>
+  {product && (
+    <script slot="head" type="application/ld+json" set:html={JSON.stringify(productJsonLd(product, `/es/productos/${product.slug || product.id}/`))} />
+  )}
   <ProductDetail currentLang={currentLang} productId={productId} />
 </MainLayout>
