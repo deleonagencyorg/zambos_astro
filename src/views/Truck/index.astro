@@ -8,7 +8,7 @@ import Carousel from '../../components/common/Carousel/index.astro';
 import FormContact from '../../components/contact/FormContact.astro';
 import Subscription from '../../components/subscription/index.astro';
 import SimpleGallery from '../../components/common/Gallery/SimpleGallery.astro';
-import { getZambosTruck, emptyZambosTruck } from '../../services/api/zambos-truck';
+import { emptyZambosTruck } from '../../services/api/zambos-truck';
 
 export interface Props {
   currentLang?: Locale;
@@ -16,7 +16,7 @@ export interface Props {
 }
 
 const { currentLang = 'es', headerColorConfig } = Astro.props;
-const data = (await getZambosTruck(currentLang)) ?? emptyZambosTruck;
+const data = emptyZambosTruck;
 
 const galleryFilters = data.gallery.images.length
   ? ['Todos', ...Array.from(new Set(data.gallery.images.map((img) => img.category).filter(Boolean)))]

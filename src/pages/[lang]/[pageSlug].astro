@@ -106,9 +106,6 @@ if (cmsPage) {
     ? currentRoute.contentComponent.replace('@/views/', '../../views-us/')
     : currentRoute.contentComponent.replace('@/', '../../');
 
-  // DEBUG: Log de la ruta del módulo que se busca
-  console.log(`Buscando módulo con ruta: ${targetModulePath} para la ruta ID: ${currentRoute.id}`);
-
   const moduleLoader = modules[targetModulePath]; // modules es Record<string, () => Promise<any>>
 
   if (!moduleLoader) {
